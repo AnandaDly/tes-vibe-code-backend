@@ -1,0 +1,109 @@
+---
+
+## `.cursorrules`
+
+```txt
+# Cursor Rules for Express + PostgreSQL Backend
+
+## Tech Stack
+- Use Express.js
+- Use TypeScript
+- Use PostgreSQL
+- Use Prisma as ORM
+- Use Zod for validation
+- Use bcrypt for password hashing
+- Use JWT or session-based auth if authentication is needed
+
+## General Rules
+- Follow clean architecture principles
+- Keep controller thin
+- Keep business logic in service layer
+- Keep database access in repository layer
+- Never put SQL/query logic directly inside controller
+- Never use `any` unless absolutely unavoidable
+- Prefer explicit types, interfaces, DTOs, and enums
+- Keep code modular and reusable
+
+## API Standards
+- Use RESTful naming
+- Use consistent JSON response format
+- Use proper HTTP status codes
+- Return meaningful error messages
+- Never expose sensitive fields like passwordHash
+
+## Validation
+- Validate all incoming request data
+- Validate params, query, and body
+- Reject invalid payloads early
+- Use schema validation with Zod
+
+## Database Rules
+- Use PostgreSQL as the main database
+- Define foreign keys for all relations
+- Add unique constraints where needed
+- Add indexes for frequently queried columns
+- Use transactions for multi-table operations
+- Keep historical transaction data immutable where possible
+
+## Domain Rules
+### User
+- email must be unique
+- password must be hashed
+- role should be an enum
+
+### Product
+- sku must be unique
+- price must be positive
+- stock must never be negative
+- prefer soft delete or active flag instead of hard delete
+
+### Sales
+- a sale can have many sale items
+- each sale item belongs to one sale
+- each sale item belongs to one product
+- store unitPrice in sale item to preserve price history
+- calculate subtotal per item
+- calculate totalAmount from all items
+- wrap create-sale flow in a transaction
+
+## Security Rules
+- Hash passwords with bcrypt
+- Store secrets in env variables
+- Use auth middleware for protected routes
+- Use role-based authorization when needed
+- Apply helmet, cors, and rate limiting if appropriate
+
+## Folder Structure
+Prefer:
+- src/modules/<module-name>/
+- src/common/
+- src/database/
+- src/config/
+
+Each module should ideally contain:
+- routes
+- controller
+- service
+- repository
+- validation
+- types
+
+## Code Style
+- Use clear and consistent naming
+- Keep functions small
+- Avoid duplicated logic
+- Extract shared utilities
+- Prefer early return
+- Write code that is easy to test
+
+## Relation Model
+- users 1..n sales
+- sales 1..n sale_items
+- products 1..n sale_items
+
+## Important
+- Prioritize correctness over cleverness
+- Prioritize data integrity over convenience
+- Prioritize readability over micro-optimizations
+- Always think about edge cases and transaction safety
+```
